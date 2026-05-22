@@ -1,0 +1,7 @@
+const ejs = require('ejs');
+app.set('view engine', 'ejs');
+
+app.get('/room-info/:id', async (req, res) => {
+  const room = await Room.findOne({ roomId: req.params.id });
+  res.render('room', { room });   // renders views/room.ejs on the server
+});
